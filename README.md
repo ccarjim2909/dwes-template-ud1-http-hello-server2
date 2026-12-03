@@ -1,21 +1,11 @@
-# Plantilla de equipo — práctica cooperativa UD1
+# Práctica cooperativa UD1 — HTTP y Hello Server
 
-Este repositorio es el punto de partida técnico para la práctica. La
-[descripción completa, criterios y rúbrica](https://github.com/IES-Rafael-Alberti/dwes/blob/main/ud01-introduccion-entorno-servidor/03-ejercicios/03-practica-cooperativa-2026/README.md)
-prevalece si alguna instrucción de este fichero queda desactualizada.
+Repositorio del equipo para la práctica cooperativa de Desarrollo Web en Entorno Servidor (UD1).
+Enlace al [enunciado y criterios de evaluación](https://github.com/IES-Rafael-Alberti/dwes/blob/main/ud01-introduccion-entorno-servidor/03-ejercicios/03-practica-cooperativa-2026/README.md).
 
-Este repositorio es una plantilla pública. El profesorado crea desde ella un
-repositorio privado por equipo y añade a sus integrantes; el equipo trabaja y
-entrega en ese repositorio privado, no en la plantilla pública. En GitHub, el
-equipo no debe pulsar «Use this template» para trabajar directamente sobre la
-plantilla común.
+## 1. Equipo y reparto de responsabilidades
 
-## 1. Completar al crear el repositorio
-
-- **Equipo:** nombre o identificador acordado.
-- **Integrantes y usuario GitHub:** completar la tabla.
-- **Responsabilidades/slices:** identificar quién se responsabiliza de cada
-  evidencia; el trabajo puede revisarse en equipo.
+- **Equipo:** [Nombre o identificador de vuestro equipo]
 
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
@@ -24,13 +14,9 @@ plantilla común.
 | Oscar | `@oscargarciajaen` | Seguridad o error controlado |
 | Cristian | `@ccarjim2909` | Integración, documentación y apoyo |
 
-No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
-locales del equipo.
+## 2. Entorno y comprobación de la línea base
 
-## 2. Preparar y comprobar la línea base
-
-Requisitos: JDK 25, Git y acceso inicial a Maven Central. Abre una terminal en
-la raíz del repositorio:
+Comandos ejecutados desde la raíz del repositorio para verificar el entorno y las pruebas iniciales:
 
 ```bash
 java -version
@@ -38,48 +24,78 @@ java -version
 ./mvnw test
 ```
 
-En Windows, ejecuta `mvnw.cmd --version` y `mvnw.cmd test`. La plantilla debe
-pasar primero las tres pruebas existentes. En esta fase no se modifica aún la
-aplicación: confirma que el entorno y las pruebas de partida funcionan.
+*(En Windows se emplean `mvnw.cmd --version` y `mvnw.cmd test`)*
 
-## 3. Repartir y construir evidencias
+### Versiones y resultado comprobado
+- **Java (JDK):** 
+  ```bash
+    openjdk version "25.0.4.1" 2026-08-18 LTS
+    OpenJDK Runtime Environment Microsoft-14951867 (build 25.0.4.1+1-LTS)
+    OpenJDK 64-Bit Server VM Microsoft-14951867 (build 25.0.4.1+1-LTS, mixed mode, sharing)
+  ```
+- **Maven Wrapper:**
+  ```bash
+    Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+    Maven home: C:\Users\UsuarioM\.m2\wrapper\dists\apache-maven-3.9.11\03d7e36a140982eea48e22c1dcac01d8862b2550b2939e09a0809bbc5182a5bc
+    Java version: 25.0.4.1, vendor: Microsoft, runtime: C:\Users\UsuarioM\.jdks\ms-25.0.4.1
+    Default locale: es_ES, platform encoding: UTF-8
+    OS name: "windows 10", version: "10.0", arch: "amd64", family: "windows"
+  ```
+- **Arranque del servidor:** 
+  ```bash
+    `./mvnw spring-boot:run`
+  ```
+- **Resultado pruebas iniciales:** 
+  ```bash
+    [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.734 s -- in edu.iesrafaelalberti.dwes.helloserver.HelloControllerTest
+    [INFO]
+    [INFO] Results:
+    [INFO]
+    [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+    [INFO]
+    [INFO] ------------------------------------------------------------------------
+    [INFO] BUILD SUCCESS
+    [INFO] ------------------------------------------------------------------------
+    [INFO] Total time:  22.629 s
+    [INFO] Finished at: 2026-12-03T12:33:29+01:00
+    [INFO] ------------------------------------------------------------------------
+  ```
 
-### Slice HTTP
+## 3. Evidencias del equipo
 
-- Capturar una petición y su respuesta con HTTPie o Insomnia/Postman.
-- Explicar método, ruta, estado, cabeceras y cuerpo.
-- Redactar cualquier cookie, token o valor `Authorization` como
-  `<REDACTED>`.
+### Slice HTTP — `@aaron050223`
+- **Cliente utilizado:** [HTTPie / Insomnia / Postman]
+- **Traza de petición y respuesta:**
+  ```http
+  [Pegar aquí la petición y respuesta sanitizada, redactando datos sensibles como <REDACTED>]
+  ```
+- **Explicación (método, ruta, estado, cabeceras y cuerpo):**
+  - [Completar por Aaron]
 
-### Slice endpoint y TDD
+### Slice Endpoint y TDD (`GET /api/info`) — `@jesusgallardooo`
+- **Paso rojo (test antes de implementar la ruta):**
+  ```text
+  [Pegar salida breve de ./mvnw test mostrando el fallo esperado]
+  ```
+- **Paso verde (tras implementar la ruta con el JSON acordado):**
+  ```text
+  [Pegar salida breve de ./mvnw test tras añadir el endpoint]
+  ```
 
-- Añadir un test para `GET /api/info` **antes** de implementar la ruta.
-- El contrato mínimo del endpoint es JSON con `application` igual a
-  `hello-server` y `purpose` igual a `observe-server-execution`.
-- Ejecutar el test nuevo: debe fallar porque la ruta aún no está implementada,
-  no por un error de compilación.
-- Añadir el cambio mínimo y volver a ejecutar `./mvnw test`.
-- Conservar evidencia textual breve del paso rojo y del paso verde.
+### Slice Seguridad / Error controlado — `@oscargarciajaen`
+- **Prueba de ruta inexistente o error controlado:**
+  ```http
+  [Pegar petición y respuesta obtenida]
+  ```
+- **Medida de seguridad HTTP justificada:**
+  - [Completar por Óscar]
 
-### Slice seguridad/error
+## 4. Organización en Git y entrega
 
-- Probar una ruta inexistente o documentar un error/límite controlado.
-- Justificar una medida HTTP relacionada con la respuesta o la traza.
-- No afirmar que el starter implemente autenticación, roles o una API REST
-  completa.
+- **Issue de entrega (checklist):** [Pegar enlace al Issue de Entrega UD1]
+- **Colección / instrucciones cliente HTTP:** [Enlace o ruta en el repositorio si aplica]
 
-## 4. Trabajo en Git y revisión
-
-1. Crear issues pequeños para los slices y asignar responsables.
-2. Trabajar en ramas o commits que permitan identificar las contribuciones.
-3. Revisar cambios de otros integrantes antes de integrar.
-4. Usar el issue de entrega como checklist y cerrar solo lo que esté demostrado.
-
-Se incluyen formularios iniciales de issue en `.github/ISSUE_TEMPLATE/`.
-Etiquetas sugeridas para organizar el trabajo: `hito`, `pruebas`, `seguridad`
-y `documentacion`.
-
-## 5. Entrega y defensa
+## 5. Entregas y defensa
 
 - README del equipo actualizado con integrantes, slices, comandos y resultado
   de las pruebas.
@@ -92,8 +108,4 @@ y `documentacion`.
 
 ## Alcance del starter
 
-Incluye Spring Boot 4.0.5, JDK 25, Maven Wrapper, un controlador mínimo con
-HTML, JSON y `/health`, y tres pruebas verdes. No incluye la solución de
-`/api/info`, la práctica resuelta, respuestas de cuestionarios ni datos de
-alumnado. CRUD, persistencia, OpenAPI y autenticación completa quedan fuera de
-este ejercicio de UD1.
+Incluye Spring Boot 4.0.5, JDK 25, Maven Wrapper, un controlador mínimo con HTML, JSON y `/health`, y el endpoint `/api/info` desarrollado mediante TDD. CRUD, persistencia, OpenAPI y autenticación completa quedan fuera de este ejercicio de UD1.
