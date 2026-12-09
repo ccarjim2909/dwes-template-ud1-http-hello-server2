@@ -142,8 +142,8 @@ java -version
 
 ## 4. Organización en Git y entrega
 
-- **Issue de entrega (checklist):** [Pegar enlace al Issue de Entrega UD1]
-- **Colección / instrucciones cliente HTTP:** [Enlace o ruta en el repositorio si aplica]
+- **Issue de entrega (checklist):** [Pegar enlace al Issue de Entrega UD1](https://github.com/ccarjim2909/dwes-template-ud1-http-hello-server2/issues/1)
+- **Colección / instrucciones cliente HTTP:** [Enlace o ruta en el repositorio si aplica](https://github.com/ccarjim2909/dwes-template-ud1-http-hello-server2)
 
 ## 5. Entregas y defensa
 
