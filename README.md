@@ -9,9 +9,9 @@ Enlace al [enunciado y criterios de evaluación](https://github.com/IES-Rafael-A
 
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
-| Aaron | `@aaron050223` | HTTP / traza |
+| Oscar | ` @oscargarciajaen` | HTTP / traza |
 | Jesus | `@jesusgallardooo` | Endpoint y prueba TDD |
-| Oscar | `@oscargarciajaen` | Seguridad o error controlado |
+| Aaron | `@aaron050223` | Seguridad o error controlado |
 | Cristian | `@ccarjim2909` | Integración, documentación y apoyo |
 
 ## 2. Entorno y comprobación de la línea base
@@ -63,14 +63,14 @@ java -version
 
 ## 3. Evidencias del equipo
 
-### Slice HTTP — `@aaron050223`
+### Slice HTTP — `@oscargarciajaen`
 - **Cliente utilizado:** [HTTPie / Insomnia / Postman]
 - **Traza de petición y respuesta:**
   ```http
   [Pegar aquí la petición y respuesta sanitizada, redactando datos sensibles como <REDACTED>]
   ```
 - **Explicación (método, ruta, estado, cabeceras y cuerpo):**
-  - [Completar por Aaron]
+  - [Completar por Oscar]
 
 ### Slice Endpoint y TDD (`GET /api/info`) — `@jesusgallardooo`
 - **Paso rojo (test antes de implementar la ruta):**
@@ -82,13 +82,13 @@ java -version
   [Pegar salida breve de ./mvnw test tras añadir el endpoint]
   ```
 
-### Slice Seguridad / Error controlado — `@oscargarciajaen`
+### Slice Seguridad / Error controlado — `@aaron050223`
 - **Prueba de ruta inexistente o error controlado:**
   ```http
   [Pegar petición y respuesta obtenida]
   ```
 - **Medida de seguridad HTTP justificada:**
-  - [Completar por Óscar]
+  - [Completar por Aaron]
 
 ## 4. Organización en Git y entrega
 
