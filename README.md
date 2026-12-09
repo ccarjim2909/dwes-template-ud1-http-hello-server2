@@ -10,8 +10,8 @@ Enlace al [enunciado y criterios de evaluación](https://github.com/IES-Rafael-A
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
 | Oscar | `@oscargarciajaen` | HTTP / traza |
-| Jesus | `@jesusgallardooo` | Endpoint y prueba TDD |
-| Aaron | `@aaron050223` | Seguridad o error controlado |
+| Jesus | `@jesusgallardooo` | Seguridad o error controlado |
+| Aaron | `@aaron050223` | Endpoint y prueba TDD |
 | Cristian | `@ccarjim2909` | Integración, documentación y apoyo |
 
 ## 2. Entorno y comprobación de la línea base
@@ -86,7 +86,7 @@ java -version
   - Cuerpo: `{"message":"Hola desde el servidor"}`
   - El controlador `HelloController` expone este endpoint devolviendo un JSON con la clave `message`.
 
-### Slice Endpoint y TDD (`GET /api/info`) — `@jesusgallardooo`
+### Slice Endpoint y TDD (`GET /api/info`) — `@aaron050223`
 - **Paso rojo (test antes de implementar la ruta):**
   ```text
   [Pegar salida breve de ./mvnw test mostrando el fallo esperado]
@@ -96,13 +96,13 @@ java -version
   [Pegar salida breve de ./mvnw test tras añadir el endpoint]
   ```
 
-### Slice Seguridad / Error controlado — `@aaron050223`
+### Slice Seguridad / Error controlado — `@jesusgallardooo`
 - **Prueba de ruta inexistente o error controlado:**
   ```http
   [Pegar petición y respuesta obtenida]
   ```
 - **Medida de seguridad HTTP justificada:**
-  - [Completar por Aaron]
+  - [Completar por Jesus]
 
 ## 4. Organización en Git y entrega
 
