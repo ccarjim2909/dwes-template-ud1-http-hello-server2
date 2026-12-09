@@ -10,8 +10,8 @@ Enlace al [enunciado y criterios de evaluación](https://github.com/IES-Rafael-A
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
 | Oscar | `@oscargarciajaen` | HTTP / traza |
-| Jesus | `@jesusgallardooo` | Seguridad o error controlado |
 | Aaron | `@aaron050223` | Endpoint y prueba TDD |
+| Jesus | `@jesusgallardooo` | Seguridad o error controlado |
 | Cristian | `@ccarjim2909` | Integración, documentación y apoyo |
 
 ## 2. Entorno y comprobación de la línea base
@@ -87,14 +87,32 @@ java -version
   - El controlador `HelloController` expone este endpoint devolviendo un JSON con la clave `message`.
 
 ### Slice Endpoint y TDD (`GET /api/info`) — `@aaron050223`
+- **Contrato acordado:** `{"name":"Hello Server","version":"1.0.0","status":"UP"}`
 - **Paso rojo (test antes de implementar la ruta):**
   ```text
-  [Pegar salida breve de ./mvnw test mostrando el fallo esperado]
+  [ERROR] HelloControllerTest.servesInfo:38 Status expected:<200> but was:<404>
+  [ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0
+  [INFO] BUILD FAILURE
   ```
+  El test `servesInfo` se escribió antes que el endpoint; como la ruta no existía, Spring respondía `404 Not Found`.
 - **Paso verde (tras implementar la ruta con el JSON acordado):**
   ```text
-  [Pegar salida breve de ./mvnw test tras añadir el endpoint]
+  [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+  [INFO] BUILD SUCCESS
   ```
+- **Comprobación desde cliente REST (`curl`):**
+  ```http
+  GET /api/info HTTP/1.1
+  Host: localhost:8081
+  Accept: */*
+
+  HTTP/1.1 200
+  Content-Type: application/json
+  Content-Length: 55
+
+  {"name":"Hello Server","version":"1.0.0","status":"UP"}
+  ```
+  Arranque usado: `./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8081`
 
 ### Slice Seguridad / Error controlado — `@jesusgallardooo`
 - **Prueba de ruta inexistente o error controlado:**
