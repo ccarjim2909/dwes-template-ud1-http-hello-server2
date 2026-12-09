@@ -64,13 +64,27 @@ java -version
 ## 3. Evidencias del equipo
 
 ### Slice HTTP — `@oscargarciajaen`
-- **Cliente utilizado:** [HTTPie / Insomnia / Postman]
+- **Cliente utilizado:** curl
 - **Traza de petición y respuesta:**
   ```http
-  [Pegar aquí la petición y respuesta sanitizada, redactando datos sensibles como <REDACTED>]
+  GET /api/hello HTTP/1.1
+  Host: localhost:8081
+  Accept: */*
+
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+  Content-Length: 36
+  Date: Wed, 09 Dec 2026 08:07:56 GMT
+
+  {"message":"Hola desde el servidor"}
   ```
 - **Explicación (método, ruta, estado, cabeceras y cuerpo):**
-  - [Completar por Oscar]
+  - Método: `GET`
+  - Ruta: `/api/hello`
+  - Estado: `200 OK`
+  - Cabeceras: `Content-Type: application/json`, `Content-Length: 36`
+  - Cuerpo: `{"message":"Hola desde el servidor"}`
+  - El controlador `HelloController` expone este endpoint devolviendo un JSON con la clave `message`.
 
 ### Slice Endpoint y TDD (`GET /api/info`) — `@jesusgallardooo`
 - **Paso rojo (test antes de implementar la ruta):**
