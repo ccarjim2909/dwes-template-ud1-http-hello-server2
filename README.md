@@ -115,12 +115,30 @@ java -version
   Arranque usado: `./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8081`
 
 ### Slice Seguridad / Error controlado — `@jesusgallardooo`
+- **Cliente utilizado:** curl
 - **Prueba de ruta inexistente o error controlado:**
   ```http
-  [Pegar petición y respuesta obtenida]
+  GET /api/ruta-inexistente HTTP/1.1
+  Host: localhost:8081
+  Accept: */*
+
+  HTTP/1.1 404 
+  Content-Type: application/json
+  Transfer-Encoding: chunked
+  Date: Wed, 09 Dec 2026 16:29:53 GMT
+
+  {"timestamp":"2026-12-09T16:29:52.984Z","status":404,"error":"Not Found","path":"/api/ruta-inexistente"}
   ```
+- **Explicación (método, ruta, estado, cabeceras y cuerpo):**
+  - Método: `GET`
+  - Ruta: `/api/ruta-inexistente` (ruta no registrada en el servidor)
+  - Estado: `404 Not Found`
+  - Cabeceras: `Content-Type: application/json`, `Transfer-Encoding: chunked`
+  - Cuerpo: JSON con `timestamp`, `status`, `error` y `path`
 - **Medida de seguridad HTTP justificada:**
-  - [Completar por Jesus]
+  - Ante una ruta inexistente el servidor responde con un error controlado en JSON que solo incluye datos genéricos (`status`, `error` y `path`), sin traza de pila, nombres de clases internas, versiones del framework ni rutas del código fuente.
+  - Esto evita la fuga de información (information disclosure) que podría ayudar a un atacante a descubrir la estructura interna de la aplicación, y unifica el formato de respuesta de error.
+  - Nota de alcance: en esta práctica de UD1 no se implementan autenticación, roles ni una API REST completa.
 
 ## 4. Organización en Git y entrega
 
