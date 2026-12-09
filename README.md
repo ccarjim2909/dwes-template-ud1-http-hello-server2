@@ -9,7 +9,7 @@ Enlace al [enunciado y criterios de evaluación](https://github.com/IES-Rafael-A
 
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
-| Oscar | ` @oscargarciajaen` | HTTP / traza |
+| Oscar | `@oscargarciajaen` | HTTP / traza |
 | Jesus | `@jesusgallardooo` | Endpoint y prueba TDD |
 | Aaron | `@aaron050223` | Seguridad o error controlado |
 | Cristian | `@ccarjim2909` | Integración, documentación y apoyo |
