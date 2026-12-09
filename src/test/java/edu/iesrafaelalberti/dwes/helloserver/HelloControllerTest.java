@@ -33,6 +33,16 @@ class HelloControllerTest {
     }
 
     @Test
+    void servesInfo() throws Exception {
+        mockMvc.perform(get("/api/info"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("application/json"))
+                .andExpect(jsonPath("$.name").value("Hello Server"))
+                .andExpect(jsonPath("$.version").value("1.0.0"))
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
     void reportsHealth() throws Exception {
         mockMvc.perform(get("/health"))
                 .andExpect(status().isOk())
